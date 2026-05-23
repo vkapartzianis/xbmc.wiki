@@ -1,4 +1,4 @@
-Welcome to the xbmc wiki!
+<img alt="Kine snapshot" src="https://github.com/user-attachments/assets/ded7d20d-f059-4c9b-8139-d92798e1026e" />
 
 # Tips and Tricks
 
