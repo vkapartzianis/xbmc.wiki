@@ -12,6 +12,7 @@ Kine supports 3D playback through its VR Video Player on Quest devices. Detectio
 | Frame-sequential 3D MKV / FS3D | `block_lr`, `block_rl` | Yes | Filename `fs3d`, Matroska/FFmpeg metadata |
 | Blu-ray 3D / MVC ISO | `mvc` | Yes | Stream metadata, Blu-ray metadata, filename hints |
 | MVC MKV | `mvc` | Yes | Stream metadata, codec/profile metadata, filename hints |
+| Flat stereoscopic MV-HEVC (spatial video) | `mvhevc_lr`, `mvhevc_rl` | Yes, with a compatible headset decoder | Stream metadata or filename hint |
 | Normal 2D video | empty / `2d` | Yes, as a flat VR screen | Not treated as 3D |
 | 2D ISO | empty / `2d` | Not currently supported in VR | Opens with an unsupported-feature message |
 
@@ -120,6 +121,10 @@ Movie.BD50-3D.iso
 Movie.3D.MVC.mkv
 ```
 
+### Flat MV-HEVC
+
+Use both `3D` and `MV-HEVC` as separate tokens in the filename, for example `Movie.3D.MV-HEVC.mp4`. This hint assumes left-eye-first (`mvhevc_lr`). For right-eye-first (`mvhevc_rl`), Kine relies on metadata rather than the filename.
+
 ## Metadata Detection
 
 Kine also reads stereoscopic metadata from media containers when available.
@@ -131,6 +136,7 @@ Supported metadata sources include:
 - ASF/WMV stereoscopic metadata
 - H.264 MVC / Stereo High profile detection
 - Blu-ray 3D stream hints and MVC metadata
+- MV-HEVC multiview and eye-order metadata
 
 Common stored modes include:
 
@@ -142,6 +148,8 @@ bottom_top
 block_lr
 block_rl
 mvc
+mvhevc_lr
+mvhevc_rl
 ```
 
 For MVC, Kine deliberately stores `mvc` instead of pretending the video is SBS/TAB. This lets the Quest route the file to VR without enabling Kodi’s normal 2D stereoscopic split UI.
@@ -184,6 +192,7 @@ The built-in VR player handles modes as follows:
 | `top_bottom` | TAB rendering |
 | `block_lr` / `block_rl` | FS3D decoded-frame compositor |
 | `mvc` | MVC / Blu-ray 3D native pipeline |
+| `mvhevc_lr` / `mvhevc_rl` | Displays the two decoded views on a flat virtual screen in the indicated eye order. Flat SDR MV-HEVC and Dolby Vision Profile 20 spatial video have been tested on Quest 3. A decoder that outputs only the primary view cannot produce stereo. |
 | empty / `2d` / `mono` | Flat 2D screen in VR |
 
 For ISO paths, the built-in VR player attempts the MVC/Blu-ray pipeline. If the ISO is not a 3D Blu-ray, it returns:
@@ -205,6 +214,7 @@ Movie.FS3D.mkv
 Movie.BD3D.iso
 Movie.BD50-3D.iso
 Movie.3D.MVC.mkv
+Movie.3D.MV-HEVC.mp4
 ```
 
 If a file has correct container metadata, naming may not matter after it has been scanned or played once. If it has no metadata, filename hints are the safest way to make auto-routing reliable.
