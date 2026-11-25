@@ -90,12 +90,14 @@ Detected directly from:
 
 ```text
 fs3d
+3d.fs
 ```
 
-Example:
+Examples:
 
 ```text
 Movie.FS3D.mkv
+Movie.3D.FS.mkv
 ```
 
 This maps to `block_lr`, meaning left-eye frame first. Right-eye-first FS3D requires metadata such as `block_rl`.
@@ -210,6 +212,7 @@ Movie.3D.SBS.mkv
 Movie.3D.HSBS.mkv
 Movie.3D.TAB.mkv
 Movie.3D.HTAB.mkv
+Movie.3D.FS.mkv
 Movie.FS3D.mkv
 Movie.BD3D.iso
 Movie.BD50-3D.iso
