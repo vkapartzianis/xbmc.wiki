@@ -9,7 +9,7 @@ Kine supports 3D playback through its VR Video Player on Quest devices. Detectio
 |---|---:|---:|---|
 | Side-by-side, SBS / HSBS | `left_right` | Yes | Filename, stream metadata, ExoPlayer metadata |
 | Top-and-bottom, TAB / HTAB / OU | `top_bottom` | Yes | Filename, stream metadata, ExoPlayer metadata |
-| Frame-sequential 3D MKV / FS3D | `block_lr`, `block_rl` | Yes | Filename `fs3d`, Matroska/FFmpeg metadata |
+| Frame-sequential 3D MKV / FS3D | `block_lr`, `block_rl` | Yes | Filename, Matroska/FFmpeg metadata |
 | Blu-ray 3D / MVC ISO | `mvc` | Yes | Stream metadata, Blu-ray metadata, filename hints |
 | MVC MKV | `mvc` | Yes | Stream metadata, codec/profile metadata, filename hints |
 | Flat stereoscopic MV-HEVC (spatial video) | `mvhevc_lr`, `mvhevc_rl` | Yes, with a compatible headset decoder | Stream metadata or filename hint |
