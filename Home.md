@@ -13,6 +13,7 @@
 * When typing, long-click the text box to paste or use your voice.
 * To use your own font for text subtitles, go to **Settings → Player → Subtitles → Font** and select **Import...** (TTF, TTC or OTF). It's used in both 2D and VR.
 * For dark scenes, try grey text subtitles together with **Dark scene contrast** in the Horizon OS settings. To change the subtitle colour, switch the settings level to **Expert** and go to **Settings → Player → Subtitles → Colour**.
+* In 2D, Kine can offer to skip intros, recaps and credits when [TheIntroDB](https://theintrodb.org) or [IntroDB](https://introdb.app) has timings for the video. To skip them automatically, change the settings of the bundled **TheIntroDB Kine Addon**.
 * For automatic refresh-rate switching in 2D, set up [**Shizuku**](https://shizuku.rikka.app/). Then set **Settings → Player → Adjust display refresh rate** to either **Always** or **On start / stop**.
 * If videos on WebDAV are slow to start, turn off the scans for external subtitles and audio tracks under **Settings → Services → WebDAV client**.
 * For streaming ISOs, make sure your connection to the CDN can sustain at least **150 Mbps**.
