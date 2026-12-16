@@ -14,7 +14,7 @@ The placement choice is visible when **Kine VR Video Player (internal)** is sele
 
 ## Appearance
 
-For ordinary **text subtitles** such as SRT and ASS, Kine uses the selected font, font size, bold or italic style, text colour and opacity, and border colour and size. The VR player uses its own size scale, so a given font size need not look identical to 2D Kodi. **PGS subtitles** are pictures rather than text: changing the font or text colour cannot restyle them.
+For ordinary **text subtitles** such as SRT and ASS, Kine uses the selected font, font size, bold or italic style, text colour and opacity, and border colour and size. **PGS subtitles** are pictures rather than text: changing the font or text colour cannot restyle them.
 
 | Setting | Limitation in VR |
 | --- | --- |
